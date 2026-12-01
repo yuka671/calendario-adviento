@@ -10,31 +10,69 @@
 /* AVISO: esta contraseña es una barrera casual, no seguridad real.
    Los archivos de GitHub Pages públicos pueden inspeccionarse. */
 const SECRET="67 hasta el amanecer";
-const surprises=[
-"¡Llegó diciembre, Papita! Te mando un beso enorme. ♡",
-"Una razón por la que te quiero: haces especiales mis días.",
-"Hoy toca escuchar una canción que me recuerda a ti. 🎶",
-"Gracias por cada momento bonito que compartimos.",
-"Vale por una cita elegida por ti. 🎟️",
-"Un abrazo de esos que duran mucho. ♡",
-"Me encanta cuando nos reímos juntos.",
-"Hoy te dedico esta canción: [pon aquí el enlace].",
-"Un recuerdo que guardo con mucho cariño: [escríbelo aquí].",
-"Admiro de ti [escribe aquí algo que admires].",
-"Vale por escoger nuestra próxima película. 🍿",
-"Espero que hoy tengas un día precioso.",
-"Una foto de nuestro recuerdo favorito: [añade aquí un enlace].",
-"Gracias por dejarme formar parte de tu vida.",
-"Hoy quiero recordarte que eres muy especial para mí.",
-"Vale por una salida juntos. ♡",
-"Mi parte favorita de este mes es compartirlo contigo.",
-"Una canción más para nuestra playlist: [pon aquí el enlace].",
-"Me haces sonreír cuando [completa la frase].",
-"Hoy te mando un montón de cariño. ✨",
-"Un recuerdo que quiero repetir contigo: [completa aquí].",
-"Vale por un postre o antojito juntos. 🍰",
-"Ya casi es Navidad; gracias por estar aquí.",
-"Feliz Navidad, Papita. Te quiero muchísimo. ♡"
+const surprises = [
+`hola kriti yo teamo mucho y estuve pensando mucho en ti, en cómo iluminas mes días y como me haces feliz y quería hacerte un detalle papita si la programación quedó bien todo esto debería funcionar, espera los demás días papita Teamo 67 hasta el amanecer`,
+
+`Una razón por la que te quiero: haces especiales mis días.`,
+
+`Hoy toca escuchar una canción que me recuerda a ti. 🎶`,
+
+`Hola papita hoy quería hacerte una listita de cosas que me gustan de ti 
+1: Tu hermosa voz y tu risa que ay ay es música 
+2: Tu narizita chiquita digo ay ay q linda 
+3: Tus labios y tu bigotito jeje 
+4: Tu forma de luchar por las causas que te interesan 
+5:Me gusta que puedo ser más simple contigo y solo reír contigo 
+6:Me encantan los momentos contigo como la vez abrazaditos acostaditos viendo la lluvia 
+7: Me encanta hacer sixseven contigo`,
+
+`hay un recuerdo que nunca voy a olvidar de ti papita, un día que nos fuimos de la escuela jeje y llegamos a tu casa los 2 teníamos sueño y te acostaste en mi pecho y te dormiste, te veías tan tierna y hermosa hasta yo me quedé dormido y desde ese día no duermo igual si no es contigo papita`,
+
+`Vale por una cita elegida por ti. 🎟️`,
+
+`Hoy quiero recordarte lo importante que eres papita no solo para mí para todos en general yo teamo mucho te adoro pero además de mí tienes gente que te adora y que te aprecia nunca olvides que tienes gente en quien confiar como yo y ya sabes siempre te lo e dicho y creo que lo he demostrado yo siempre voy a estar ahí para ayudarte en cuanto pueda papita sigue siempre adelante papita te amo`,
+
+`Hoy te dedico esta canción: [pon aquí el enlace].`,
+
+`Un recuerdo que guardo con mucho cariño: [escríbelo aquí].`,
+
+`Hola papita hoy es una pequeña lista de razones por las que te quiero
+1: Me encanta hacer sixseven juntos 
+2: me encanta que nos escapemos para ir a ñam ñam 
+3: Me encanta probar ñam ñam contigo y tus recetas 
+4: Me encanta hacer llamada sixseven contigo 
+5:Me encanta ser jechu para ti papita 
+6: Me encanta cuando somos solo los 2 sin preocupaciones 
+7: Me encanta poder abrazarte, agárrate de la cintura y besarte 
+8: Me encanta que seas el solecito que ilumina mis días 
+9: Me encanta tu sabor a fresitas jeje ñam ñam 
+10: Me encanta ver la felicidad en tus ojitos y de vdd me quita años de vida verte triste papita Teamo`,
+
+`Espero que hoy tengas un día precioso.`,
+
+`Un recuerdo divertido que tengo contigo es cuando recién comenzamos a hablar que me preguntaste por una tarea y no la tenía y tú me la pasaste y yo no capte porq me hablabas si ya la tenías y de todos modos no hice esa tarea me da risa que no lo capte`,
+
+`Una foto de nuestro recuerdo favorito: [añade aquí un enlace].`,
+
+`Papita yo teamo mucho papita eres mi solecito y este día te quería recordar que eres una persona maravillosa te amo siempre y cada uno de los días de mi vida desde que te conocí nada a sido igual y la vdd desearía poder darte todo lo que quieras que estés cómoda y siempre ayudarte y cuidarte papita hermosa te amo mucho papita no lo olvides`,
+
+`Vale por una salida juntos. ♡`,
+
+`Está vez quiero prometerte algo papita y se q siempre lo digo pero cuando necesites algo urgente o algo y yo esté cerca siempre que pueda te voy a ayudar en lo que necesites papita y si no idk me matas o algo`,
+
+`Una canción más para nuestra playlist: [pon aquí el enlace].`,
+
+`Me haces sonreír cuando [completa la frase].`,
+
+`Hoy te mando un montón de cariño. ✨`,
+
+`Un recuerdo que quiero repetir contigo: [completa aquí].`,
+
+`Vale por un postre o antojito juntos. 🍰`,
+
+`Ya casi es Navidad; gracias por estar aquí.`,
+
+`Feliz Navidad, Papita. Te quiero muchísimo. ♡`
 ];
 document.getElementById("login").addEventListener("submit",e=>{e.preventDefault();if(document.getElementById("password").value===SECRET){document.getElementById("gate").style.display="none";document.getElementById("calendar").style.display="block"}else document.getElementById("error").textContent="Esa no es la contraseña. Inténtalo otra vez ♡"});
 const d=new Date(),valid=d.getFullYear()===2026&&d.getMonth()===11,day=valid?d.getDate():0,grid=document.getElementById("grid");
