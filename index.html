@@ -75,9 +75,7 @@ const surprises = [
 `Feliz Navidad, Papita. Te quiero muchísimo. ♡`
 ];
 document.getElementById("login").addEventListener("submit",e=>{e.preventDefault();if(document.getElementById("password").value===SECRET){document.getElementById("gate").style.display="none";document.getElementById("calendar").style.display="block"}else document.getElementById("error").textContent="Esa no es la contraseña. Inténtalo otra vez ♡"});
-const d=new Date(),
-valid=true,
-day=24,grid=document.getElementById("grid");
+const d=new Date(),valid=true,day=24,grid=document.getElementById("grid");
 for(let i=1;i<=24;i++){let ok=valid&&day>=i,b=document.createElement("button");b.className="door "+(ok?"":"locked");b.innerHTML=`<span class="gift">${ok?"🎁":"🔒"}</span><span class="num">${i}</span>`;b.disabled=!ok;if(ok)b.onclick=()=>{document.getElementById("modalTitle").textContent=`Día ${i} para Papita ♡`;document.getElementById("message").textContent=surprises[i-1];document.getElementById("modal").classList.add("show");b.classList.add("opened");b.querySelector(".gift").textContent="💝"};grid.appendChild(b)}
 document.getElementById("status").textContent=valid?`Hoy puedes abrir hasta la casilla ${Math.min(day,24)}.`:"Este calendario se activa del 1 al 24 de diciembre de 2026.";
 document.getElementById("close").onclick=()=>document.getElementById("modal").classList.remove("show");document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")e.currentTarget.classList.remove("show")};
