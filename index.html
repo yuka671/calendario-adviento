@@ -97,7 +97,7 @@ const surprises = [
 ];
 document.getElementById("login").addEventListener("submit",e=>{e.preventDefault();if(document.getElementById("password").value===SECRET){document.getElementById("gate").style.display="none";document.getElementById("calendar").style.display="block"}else document.getElementById("error").textContent="Esa no es la contraseña. Inténtalo otra vez ♡"});
 const d=new Date(),valid=d.getFullYear()===2026&&d.getMonth()===11,day=valid?d.getDate():0,grid=document.getElementById("grid");
-for(let i=1;i<=24;i++){let ok=true,b=document.createElement("button");b.className="door "+(ok?"":"locked");b.innerHTML=`<span class="gift">${ok?"🎁":"🔒"}</span><span class="num">${i}</span>`;b.disabled=!ok;if(ok)b.onclick=()=>{document.getElementById("modalTitle").textContent=`Día ${i} para Papita ♡`;const item=surprises[i-1];
+for(let i=1;i<=24;i++){let ok=valid&&day>=i,b=document.createElement("button");b.className="door "+(ok?"":"locked");b.innerHTML=`<span class="gift">${ok?"🎁":"🔒"}</span><span class="num">${i}</span>`;b.disabled=!ok;if(ok)b.onclick=()=>{document.getElementById("modalTitle").textContent=`Día ${i} para Papita ♡`;const item=surprises[i-1];
 const message=document.getElementById("message");
 message.replaceChildren();
 
