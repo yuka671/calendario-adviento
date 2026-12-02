@@ -1,7 +1,26 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Para Papita ♡</title>
 <style>
-:root{--w:#702536;--c:#fff6e9;--g:#d7ad68;--i:#48232a}*{box-sizing:border-box}body{margin:0;padding:22px 14px 40px;background:radial-gradient(circle at top,#fffaf2,#f2dfe0);color:var(--i);font-family:Georgia,serif;text-align:center}main{max-width:760px;margin:auto}h1{color:var(--w);font-size:clamp(2rem,8vw,3.2rem)}.note{font:14px Arial;color:#805b60;line-height:1.5}#gate{max-width:430px;margin:8vh auto;background:var(--c);border:2px solid var(--g);border-radius:24px;padding:28px 20px;box-shadow:0 12px 32px #6b293022}input{width:100%;padding:14px;border:1px solid #c9a8a5;border-radius:12px;font-size:16px;margin:14px 0}.primary,.close{background:var(--w);color:white;border:0;border-radius:30px;padding:12px 24px;font-size:1rem}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px auto}.door{min-height:95px;border:2px solid var(--w);border-radius:15px;background:linear-gradient(145deg,#a53e50,#702536);color:#fff8ed;box-shadow:0 4px 0 #4c1b27;padding:8px 3px}.door.locked{background:#ead6d2;color:#8b6b6d;border-color:#c9a8a5;box-shadow:0 4px 0 #c6aaa5}.door.opened{background:linear-gradient(145deg,#f7e7c8,#eacb91);color:#5b3030}.num{font-size:2rem;display:block;font-weight:bold}.gift{font-size:1.2rem}#calendar{display:none}#modal{display:none;position:fixed;inset:0;background:#24151dcc;align-items:center;justify-content:center;padding:18px}#modal.show{display:flex}.panel{background:var(--c);border:3px solid var(--g);border-radius:22px;padding:25px 20px;max-width:430px;width:100%}#message{font-size:1.15rem;line-height:1.6;white-space:pre-wrap}.close{margin-top:18px}@media(max-width:420px){.door{min-height:84px}.num{font-size:1.7rem}}
+:root{--w:#702536;--c:#fff6e9;--g:#d7ad68;--i:#48232a}*{box-sizing:border-box}body{margin:0;padding:22px 14px 40px;background:radial-gradient(circle at top,#fffaf2,#f2dfe0);color:var(--i);font-family:Georgia,serif;text-align:center}main{max-width:760px;margin:auto}h1{color:var(--w);font-size:clamp(2rem,8vw,3.2rem)}.note{font:14px Arial;color:#805b60;line-height:1.5}#gate{max-width:430px;margin:8vh auto;background:var(--c);border:2px solid var(--g);border-radius:24px;padding:28px 20px;box-shadow:0 12px 32px #6b293022}input{width:100%;padding:14px;border:1px solid #c9a8a5;border-radius:12px;font-size:16px;margin:14px 0}.primary,.close{background:var(--w);color:white;border:0;border-radius:30px;padding:12px 24px;font-size:1rem}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px auto}.door{min-height:95px;border:2px solid var(--w);border-radius:15px;background:linear-gradient(145deg,#a53e50,#702536);color:#fff8ed;box-shadow:0 4px 0 #4c1b27;padding:8px 3px}.door.locked{background:#ead6d2;color:#8b6b6d;border-color:#c9a8a5;box-shadow:0 4px 0 #c6aaa5}.door.opened{background:linear-gradient(145deg,#f7e7c8,#eacb91);color:#5b3030}.num{font-size:2rem;display:block;font-weight:bold}.gift{font-size:1.2rem}#calendar{display:none}#modal{display:none;position:fixed;inset:0;background:#24151dcc;align-items:center;justify-content:center;padding:18px}#modal.show{display:flex}.panel{background:var(--c);border:3px solid var(--g);border-radius:22px;padding:25px 20px;max-width:430px;width:100%}#message{font-size:1.15rem;line-height:1.6;white-space:pre-wrap}#message img{
+display:block;
+width:100%;
+height:auto;
+max-height:60vh;
+object-fit:contain;
+border-radius:14px;
+margin:16px auto;
+border:2px solid var(--g)
+}
+.song-link{
+display:inline-block;
+margin:14px auto;
+padding:10px 17px;
+background:var(--w);
+color:white;
+border-radius:24px;
+text-decoration:none;
+font-weight:bold
+}.close{margin-top:18px}@media(max-width:420px){.door{min-height:84px}.num{font-size:1.7rem}}
 </style></head><body>
 <section id="gate"><div style="font-size:2.3rem">🎄 ♡ 🎁</div><h1>Para Mi Papita</h1><p>Tengo 24 sorpresas esperándote...</p><p class="note">Escribe nuestra contraseña para entrar ♡</p><form id="login"><input id="password" type="password" placeholder="Nuestra contraseña" autocomplete="off" required><button class="primary">Entrar ♡</button></form><div id="error" class="note"></div></section>
 <main id="calendar"><div style="font-size:2rem">🎄 ✨ ♡ ✨ 🎄</div><h1>Calendario de Adviento</h1><p>Para mi Papita ♡</p><p class="note">24 días, 24 sorpresas. Cada día se abre una casilla nueva ✌️</p><section class="grid" id="grid"></section><p>Hecho con muchísimo cariño, solo para ti. ♡</p><p class="note" id="status"></p></main>
@@ -13,9 +32,9 @@ const SECRET="67 hasta el amanecer";
 const surprises = [
 `hola kriti yo teamo mucho y estuve pensando mucho en ti, en cómo iluminas mes días y como me haces feliz y quería hacerte un detalle papita si la programación quedó bien todo esto debería funcionar, espera los demás días papita Teamo 67 hasta el amanecer`,
 
-`Una razón por la que te quiero: haces especiales mis días.`,
+{text:"Hoy quería recordarte una de mis fotos favoritas juntos ay ay Teamo",image:"dia2.jpeg"},
 
-`Hoy toca escuchar una canción que me recuerda a ti. 🎶`,
+{text:"Hoy está esta canción que siempre me recuerda a ti",youtube:"https://youtu.be/ndwliuo9S7M?si=w--FmJq4NXi2MdUb"},
 
 `Hola papita hoy quería hacerte una listita de cosas que me gustan de ti 
 1: Tu hermosa voz y tu risa que ay ay es música 
@@ -28,13 +47,13 @@ const surprises = [
 
 `hay un recuerdo que nunca voy a olvidar de ti papita, un día que nos fuimos de la escuela jeje y llegamos a tu casa los 2 teníamos sueño y te acostaste en mi pecho y te dormiste, te veías tan tierna y hermosa hasta yo me quedé dormido y desde ese día no duermo igual si no es contigo papita`,
 
-`Vale por una cita elegida por ti. 🎟️`,
+{text:"Hoy es una compilación de fotos bonitas juntos que si me contestas bien una pregunta al respecto ganas una sorpresa ☝️",image:"dia6.jpg"},
 
 `Hoy quiero recordarte lo importante que eres papita no solo para mí para todos en general yo teamo mucho te adoro pero además de mí tienes gente que te adora y que te aprecia nunca olvides que tienes gente en quien confiar como yo y ya sabes siempre te lo e dicho y creo que lo he demostrado yo siempre voy a estar ahí para ayudarte en cuanto pueda papita sigue siempre adelante papita te amo`,
 
 `Hoy te dedico esta canción: [pon aquí el enlace].`,
 
-`Un recuerdo que guardo con mucho cariño: [escríbelo aquí].`,
+{text:"Hoy quería dedicarte una canción que acá me puse a investigar jeje",youtube:"https://youtu.be/R06g8LqASzQ?si=nSQHSLMXuJ5ialZe"},
 
 `Hola papita hoy es una pequeña lista de razones por las que te quiero
 1: Me encanta hacer sixseven juntos 
@@ -60,7 +79,7 @@ const surprises = [
 
 `Está vez quiero prometerte algo papita y se q siempre lo digo pero cuando necesites algo urgente o algo y yo esté cerca siempre que pueda te voy a ayudar en lo que necesites papita y si no idk me matas o algo`,
 
-`Una canción más para nuestra playlist: [pon aquí el enlace].`,
+{text:"Hoy estaba pensando en aca una canción especial para los 2 y me acordé de esta espero que sea igual de especial para ti",youtube:"https://youtu.be/yHJ5VGCQ_0s?si=RqQwOsltOFsN2x46"},
 
 `Me haces sonreír cuando [completa la frase].`,
 
@@ -72,11 +91,36 @@ const surprises = [
 
 `Ya casi es Navidad; gracias por estar aquí.`,
 
-`Feliz Navidad, Papita. Te quiero muchísimo. ♡`
+`Feliz Navidad, Papita. Te quiero muchísimo. ♡`,
+
+`Una sorpresa especial para ti, Papita. ♡`
 ];
 document.getElementById("login").addEventListener("submit",e=>{e.preventDefault();if(document.getElementById("password").value===SECRET){document.getElementById("gate").style.display="none";document.getElementById("calendar").style.display="block"}else document.getElementById("error").textContent="Esa no es la contraseña. Inténtalo otra vez ♡"});
 const d=new Date(),valid=d.getFullYear()===2026&&d.getMonth()===11,day=valid?d.getDate():0,grid=document.getElementById("grid");
-for(let i=1;i<=24;i++){let ok=valid&&day>=i,b=document.createElement("button");b.className="door "+(ok?"":"locked");b.innerHTML=`<span class="gift">${ok?"🎁":"🔒"}</span><span class="num">${i}</span>`;b.disabled=!ok;if(ok)b.onclick=()=>{document.getElementById("modalTitle").textContent=`Día ${i} para Papita ♡`;document.getElementById("message").textContent=surprises[i-1];document.getElementById("modal").classList.add("show");b.classList.add("opened");b.querySelector(".gift").textContent="💝"};grid.appendChild(b)}
+for(let i=1;i<=24;i++){let ok=valid&&day>=i,b=document.createElement("button");b.className="door "+(ok?"":"locked");b.innerHTML=`<span class="gift">${ok?"🎁":"🔒"}</span><span class="num">${i}</span>`;b.disabled=!ok;if(ok)b.onclick=()=>{document.getElementById("modalTitle").textContent=`Día ${i} para Papita ♡`;const item=surprises[i-1];
+const message=document.getElementById("message");
+message.replaceChildren();
+
+const text=document.createElement("div");
+text.textContent=typeof item==="string"?item:item.text;
+message.appendChild(text);
+
+if(typeof item==="object"&&item.youtube){
+const link=document.createElement("a");
+link.href=item.youtube;
+link.target="_blank";
+link.rel="noopener noreferrer";
+link.className="song-link";
+link.textContent="🎶 Escuchar canción en YouTube";
+message.appendChild(link);
+}
+
+if(typeof item==="object"&&item.image){
+const img=document.createElement("img");
+img.src=item.image;
+img.alt="Recuerdo juntos";
+message.appendChild(img);
+}document.getElementById("modal").classList.add("show");b.classList.add("opened");b.querySelector(".gift").textContent="💝"};grid.appendChild(b)}
 document.getElementById("status").textContent=valid?`Hoy puedes abrir hasta la casilla ${Math.min(day,24)}.`:"Este calendario se activa del 1 al 24 de diciembre de 2026.";
 document.getElementById("close").onclick=()=>document.getElementById("modal").classList.remove("show");document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")e.currentTarget.classList.remove("show")};
 </script></body></html>
