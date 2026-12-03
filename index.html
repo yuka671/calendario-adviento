@@ -1,7 +1,15 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Para Papita ♡</title>
 <style>
-:root{--w:#702536;--c:#fff6e9;--g:#d7ad68;--i:#48232a}*{box-sizing:border-box}body{margin:0;padding:22px 14px 40px;background:radial-gradient(circle at top,#fffaf2,#f2dfe0);color:var(--i);font-family:Georgia,serif;text-align:center}main{max-width:760px;margin:auto}h1{color:var(--w);font-size:clamp(2rem,8vw,3.2rem)}.note{font:14px Arial;color:#805b60;line-height:1.5}#gate{max-width:430px;margin:8vh auto;background:var(--c);border:2px solid var(--g);border-radius:24px;padding:28px 20px;box-shadow:0 12px 32px #6b293022}input{width:100%;padding:14px;border:1px solid #c9a8a5;border-radius:12px;font-size:16px;margin:14px 0}.primary,.close{background:var(--w);color:white;border:0;border-radius:30px;padding:12px 24px;font-size:1rem}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px auto}.door{min-height:95px;border:2px solid var(--w);border-radius:15px;background:linear-gradient(145deg,#a53e50,#702536);color:#fff8ed;box-shadow:0 4px 0 #4c1b27;padding:8px 3px}.door.locked{background:#ead6d2;color:#8b6b6d;border-color:#c9a8a5;box-shadow:0 4px 0 #c6aaa5}.door.opened{background:linear-gradient(145deg,#f7e7c8,#eacb91);color:#5b3030}.num{font-size:2rem;display:block;font-weight:bold}.gift{font-size:1.2rem}#calendar{display:none}#modal{display:none;position:fixed;inset:0;background:#24151dcc;align-items:center;justify-content:center;padding:18px}#modal.show{display:flex}.panel{background:var(--c);border:3px solid var(--g);border-radius:22px;padding:25px 20px;max-width:430px;width:100%}#message{font-size:1.15rem;line-height:1.6;white-space:pre-wrap}#message img{
+:root{--w:#702536;--c:#fff6e9;--g:#d7ad68;--i:#48232a}*{box-sizing:border-box}body{margin:0;padding:22px 14px 40px;background:radial-gradient(circle at top,#fffaf2,#f2dfe0);color:var(--i);font-family:Georgia,serif;text-align:center}main{max-width:760px;margin:auto}h1{color:var(--w);font-size:clamp(2rem,8vw,3.2rem)}.note{font:14px Arial;color:#805b60;line-height:1.5}#gate{max-width:430px;margin:8vh auto;background:var(--c);border:2px solid var(--g);border-radius:24px;padding:28px 20px;box-shadow:0 12px 32px #6b293022}input{width:100%;padding:14px;border:1px solid #c9a8a5;border-radius:12px;font-size:16px;margin:14px 0}.primary,.close{background:var(--w);color:white;border:0;border-radius:30px;padding:12px 24px;font-size:1rem}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px auto}.door{min-height:95px;border:2px solid var(--w);border-radius:15px;background:linear-gradient(145deg,#a53e50,#702536);color:#fff8ed;box-shadow:0 4px 0 #4c1b27;padding:8px 3px}.door.locked{background:#ead6d2;color:#8b6b6d;border-color:#c9a8a5;box-shadow:0 4px 0 #c6aaa5}.door.opened{background:linear-gradient(145deg,#f7e7c8,#eacb91);color:#5b3030}.num{font-size:2rem;display:block;font-weight:bold}.gift{font-size:1.2rem}#calendar{display:none}#modal{display:none;position:fixed;inset:0;background:#24151dcc;align-items:center;justify-content:center;padding:18px}#modal.show{display:flex}.panel{background:var(--c);border:3px solid var(--g);border-radius:22px;padding:25px 20px;max-width:430px;width:100%}#message{font-size:1.15rem;line-height:1.6;white-space:pre-wrap}#message img{#message video{
+display:block;
+width:100%;
+max-height:60vh;
+border-radius:14px;
+margin:16px auto;
+border:2px solid var(--g);
+background:#000;
+}
 display:block;
 width:100%;
 height:auto;
@@ -120,6 +128,14 @@ const img=document.createElement("img");
 img.src=item.image;
 img.alt="Recuerdo juntos";
 message.appendChild(img);
+if(typeof item==="object"&&item.video){
+const video=document.createElement("video");
+video.src=item.video;
+video.controls=true;
+video.playsInline=true;
+video.preload="metadata";
+message.appendChild(video);
+}
 }document.getElementById("modal").classList.add("show");b.classList.add("opened");b.querySelector(".gift").textContent="💝"};grid.appendChild(b)}
 document.getElementById("status").textContent=valid?`Hoy puedes abrir hasta la casilla ${Math.min(day,24)}.`:"Este calendario se activa del 1 al 24 de diciembre de 2026.";
 document.getElementById("close").onclick=()=>document.getElementById("modal").classList.remove("show");document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")e.currentTarget.classList.remove("show")};
