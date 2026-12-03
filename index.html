@@ -119,9 +119,7 @@ document.getElementById("login").addEventListener("submit",e=>{e.preventDefault(
 
 const d=new Date(),valid=d.getFullYear()===2026&&d.getMonth()===11,day=valid?d.getDate():0,grid=document.getElementById("grid");
 
-for(let i=1;i<=24;i++){
-let ok=valid&&day>=i;
-let b=document.createElement("button");
+for(let i=1;i<=24;i++){let ok=true,b=document.createElement("button");
 
 b.className="door "+(ok?"":"locked");
 b.innerHTML=`<span class="gift">${ok?"🎁":"🔒"}</span><span class="num">${i}</span>`;
